@@ -133,7 +133,19 @@ public class DaoImplJDBC implements Dao {
 
 	@Override
 	public void updateProduct(Product product) {
-		// TODO implement
+		String query = "update inventory set name = ?, wholesalerPrice = ?, available = ?, stock = ? where id = ?";
+
+		try (PreparedStatement ps = connection.prepareStatement(query)) {
+			ps.setString(1, product.getName());
+			ps.setDouble(2, product.getWholesalerPrice().getValue());
+			ps.setBoolean(3, product.isAvailable());
+			ps.setInt(4, product.getStock());
+			ps.setInt(5, product.getId());
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			// in case error in SQL
+			e.printStackTrace();
+		}
 	}
 
 	@Override
