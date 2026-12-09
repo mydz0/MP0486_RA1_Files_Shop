@@ -572,6 +572,14 @@ public class Shop {
 		dao.deleteProduct(product.getId());
 		inventory.remove(product);
 	}
+
+	/**
+	 * update a product in table
+	 */
+	public void updateProduct(Product product) {
+		// update product in table using its id
+		dao.updateProduct(product);
+	}
 	
 	
 
